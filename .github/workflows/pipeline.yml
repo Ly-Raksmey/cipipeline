@@ -1,0 +1,29 @@
+name: CI Pipeline
+
+on:
+    push:
+        branches: [ main ]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Set Up Node Js
+              uses: actions/setup-node@v7
+              with:
+                node-version: 'lts/*'
+
+            - run: node -v
+
+            - name: Install Dependencies
+              run: npm ci
+
+            - name: Code Test
+              run: node test.js
+
+            
+        
